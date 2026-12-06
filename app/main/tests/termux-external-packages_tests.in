@@ -305,7 +305,7 @@ test__termux_api() {
     # `termux_core__bash__termux_apps_info_app_version_name` to load the
     # latest value in the current environment for
     # `$TERMUX_API_APP__APP_VERSION_NAME` before getting it.
-    # The `termux-apps-app-version-name.bash` (under `$PATH`) and
+    # The `termux-apps-info-app-version-name.bash` (under `$PATH`) and
     # `termux-apps-info.env` file (as `$TERMUX_CORE__APPS_INFO_ENV_FILE` not exported)
     # will not be available in Termux docker.
     TERMUX_API_APP__APP_VERSION_NAME___N="@TERMUX_ENV__S_TERMUX_API_APP@APP_VERSION_NAME"
@@ -313,7 +313,7 @@ test__termux_api() {
     termux_core__tests__log 5 "$TERMUX_CORE__APPS_INFO_ENV_FILE___N='$TERMUX_CORE__APPS_INFO_ENV_FILE'"
     if [ -n "$TERMUX_CORE__APPS_INFO_ENV_FILE" ] && [ -f "$TERMUX_CORE__APPS_INFO_ENV_FILE" ]; then
         # Source for `termux_core__bash__termux_apps_info_app_version_name` function.
-        termux_core__tests__source_file_from_path "termux-apps-app-version-name.bash" || return $?
+        termux_core__tests__source_file_from_path "termux-apps-info-app-version-name.bash" || return $?
 
         termux_core__bash__termux_apps_info_app_version_name get-value \
             "TERMUX_API_APP__APP_VERSION_NAME" cn="termux-api-app" || return $?
